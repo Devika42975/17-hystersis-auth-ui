@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Background Decoration -->
+        <div class="bg-decoration">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+
+        <!-- Auth Card Container -->
+        <div class="auth-card-wrapper">
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form active">
+                <div class="auth-header">
+                    <div class="auth-logo">🔐</div>
+                    <h1>Welcome Back</h1>
+                    <p>Sign in to your account</p>
+                </div>
+                <form class="form" onsubmit="authApp.handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" name="email" placeholder="Enter your email" required>
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="password-input">
+                            <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" onclick="authApp.togglePassword('login-password')">👁️</button>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="remember-forgot">
+                        <label>
+                            <input type="checkbox" name="remember">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" onclick="authApp.showForm('forgot-password'); return false;">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                </form>
+                <div class="divider">OR</div>
+                <div class="social-login">
+                    <button class="social-btn google">
+                        <span>🔵</span> Google
+                    </button>
+                    <button class="social-btn github">
+                        <span>⬛</span> GitHub
+                    </button>
+                </div>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" onclick="authApp.showForm('signup'); return false;">Sign up</a></p>
+                </div>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-form" class="auth-form">
+                <div class="auth-header">
+                    <div class="auth-logo">✨</div>
+                    <h1>Create Account</h1>
+                    <p>Join us today</p>
+                </div>
+                <form class="form" onsubmit="authApp.handleSignup(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="signup-fname">First Name</label>
+                            <input type="text" id="signup-fname" name="firstname" placeholder="First name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-lname">Last Name</label>
+                            <input type="text" id="signup-lname" name="lastname" placeholder="Last name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" name="email" placeholder="Enter your email" required>
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <div class="password-input">
+                            <input type="password" id="signup-password" name="password" placeholder="Create a password" required>
+                            <button type="button" class="toggle-password" onclick="authApp.togglePassword('signup-password')">👁️</button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-bar" id="strength-bar"></div>
+                        </div>
+                        <p class="strength-text" id="strength-text"></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm">Confirm Password</label>
+                        <div class="password-input">
+                            <input type="password" id="signup-confirm" name="confirm" placeholder="Confirm password" required>
+                            <button type="button" class="toggle-password" onclick="authApp.togglePassword('signup-confirm')">👁️</button>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    <label class="checkbox-group">
+                        <input type="checkbox" name="terms" required>
+                        <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" onclick="authApp.showForm('login'); return false;">Sign in</a></p>
+                </div>
+            </div>
+
+            <!-- Forgot Password Form -->
+            <div id="forgot-password-form" class="auth-form">
+                <div class="auth-header">
+                    <div class="auth-logo">🔍</div>
+                    <h1>Reset Password</h1>
+                    <p>We'll help you get back to your account</p>
+                </div>
+                <form class="form" onsubmit="authApp.handleForgotPassword(event)">
+                    <div class="form-group">
+                        <label for="forgot-email">Email Address</label>
+                        <input type="email" id="forgot-email" name="email" placeholder="Enter your email">
+                        <p class="help-text">We'll send a link to reset your password</p>
+                        <span class="error-message"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Send Reset Link</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Remember your password? <a href="#" onclick="authApp.showForm('login'); return false;">Sign in</a></p>
+                </div>
+            </div>
+
+            <!-- Reset Password Form -->
+            <div id="reset-password-form" class="auth-form">
+                <div class="auth-header">
+                    <div class="auth-logo">🔑</div>
+                    <h1>Create New Password</h1>
+                    <p>Set a strong password for your account</p>
+                </div>
+                <form class="form" onsubmit="authApp.handleResetPassword(event)">
+                    <div class="form-group">
+                        <label for="reset-password">New Password</label>
+                        <div class="password-input">
+                            <input type="password" id="reset-password" name="password" placeholder="Enter new password" required>
+                            <button type="button" class="toggle-password" onclick="authApp.togglePassword('reset-password')">👁️</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reset-confirm">Confirm Password</label>
+                        <div class="password-input">
+                            <input type="password" id="reset-confirm" name="confirm" placeholder="Confirm password" required>
+                            <button type="button" class="toggle-password" onclick="authApp.togglePassword('reset-confirm')">👁️</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Reset Password</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Back to <a href="#" onclick="authApp.showForm('login'); return false;">Sign in</a></p>
+                </div>
+            </div>
+
+            <!-- 2FA Verification Form -->
+            <div id="otp-form" class="auth-form">
+                <div class="auth-header">
+                    <div class="auth-logo">📱</div>
+                    <h1>Verify Identity</h1>
+                    <p>Enter the code sent to your email</p>
+                </div>
+                <form class="form" onsubmit="authApp.handleOTP(event)">
+                    <div class="form-group">
+                        <label>Enter 6-Digit Code</label>
+                        <div class="otp-inputs">
+                            <input type="text" maxlength="1" class="otp-input" placeholder="0">
+                            <input type="text" maxlength="1" class="otp-input" placeholder="0">
+                            <input type="text" maxlength="1" class="otp-input" placeholder="0">
+                            <input type="text" maxlength="1" class="otp-input" placeholder="0">
+                            <input type="text" maxlength="1" class="otp-input" placeholder="0">
+                            <input type="text" maxlength="1" class="otp-input" placeholder="0">
+                        </div>
+                    </div>
+                    <p class="help-text">Didn't receive the code? <a href="#">Resend (in 30s)</a></p>
+                    <button type="submit" class="btn btn-primary btn-full">Verify Code</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div id="success-message" class="message success-message">
+            <div class="message-content">
+                <span class="message-icon">✓</span>
+                <span class="message-text"></span>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error-message" class="message error-message">
+            <div class="message-content">
+                <span class="message-icon">✕</span>
+                <span class="message-text"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
